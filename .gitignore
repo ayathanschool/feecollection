@@ -34,3 +34,22 @@ dist-ssr
 
 # But keep template
 !.env.template
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+*.egg-info/
+
+# Database (don't commit local databases)
+*.db
+*.sqlite
+*.sqlite3
+
+# Google credentials (CRITICAL - never commit!)
+credentials.json
+backend/credentials.json

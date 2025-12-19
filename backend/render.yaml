@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: fee-collection-backend
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: API_KEY
+        value: feemgr-2025
+      - key: SPREADSHEET_URL
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    disk:
+      name: sqlite-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
